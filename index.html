@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VivaDia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+
+<section class="screen on" id="home">
+  <h1 tabindex="-1">Bom dia, Maria</h1>
+  <p id="date"></p>
+  <div id="now"></div>
+  <div class="grid" id="grid"></div>
+  <button class="btn out dark" data-help>? Preciso de ajuda</button>
+  <p class="cap">Mostra como usar e permite chamar um familiar.</p>
+  <button class="link" data-sim>⏩ Simular: ir ao próximo horário (demonstração)</button>
+  <button class="link" data-reset>Reiniciar demonstração</button>
+</section>
+
+<section class="screen" id="meds">
+  <h1 tabindex="-1"><i class="dot">💊</i> Medicamentos</h1>
+  <p class="sub"></p><div class="bar"></div><button class="btn out" data-new="meds">+ Novo medicamento</button><div class="list"></div>
+</section>
+
+<section class="screen" id="food">
+  <h1 tabindex="-1"><i class="dot">🍽️</i> Alimentação</h1>
+  <p class="sub"></p><div class="bar"></div><button class="btn out" data-new="food">+ Nova refeição</button><div class="list"></div>
+</section>
+
+<section class="screen" id="move">
+  <h1 tabindex="-1"><i class="dot">🚶</i> Exercícios Físicos</h1>
+  <p class="sub"></p><div class="bar"></div><button class="btn out" data-new="move">+ Nova atividade</button><div class="list"></div>
+</section>
+
+<section class="screen" id="mind">
+  <h1 tabindex="-1"><i class="dot">🧠</i> Atividades da Mente</h1>
+  <p class="sub"></p><div class="list"></div>
+</section>
+
+<section class="screen" id="form">
+  <h1 tabindex="-1" id="ftitle"></h1>
+  <form id="f" novalidate>
+    <label for="fn" id="ln"></label><input id="fn" maxlength="40" autocomplete="off"><p class="err" id="en" role="alert"></p>
+    <label for="ft">Horário</label><input id="ft" type="time"><p class="err" id="et" role="alert"></p>
+    <label for="fi" id="li"></label><input id="fi" maxlength="60" autocomplete="off"><p class="err" id="ei" role="alert"></p>
+    <button class="btn" type="submit">✓ Salvar</button>
+  </form>
+</section>
+
+<section class="screen" id="word">
+  <h1 tabindex="-1">Completar a palavra</h1>
+  <p id="wh"></p>
+  <p id="ww" class="word"></p>
+  <div id="wo" class="opts"></div>
+  <p id="wm" class="b"></p>
+</section>
+
+<section class="screen" id="game">
+  <h1 tabindex="-1">Jogo da memória</h1>
+  <p>Toque nos cartões e encontre os pares iguais.</p>
+  <p id="stat" class="b"></p>
+  <div id="board"></div>
+  <p id="msg" class="b"></p>
+</section>
+
+</main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
