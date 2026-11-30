@@ -6,7 +6,7 @@
 <title>VivaDia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <main id="app">
@@ -46,7 +46,7 @@
   <h1 tabindex="-1" id="ftitle"></h1>
   <form id="f" novalidate>
     <label for="fn" id="ln"></label><input id="fn" maxlength="40" autocomplete="off"><p class="err" id="en" role="alert"></p>
-    <label for="ft">Horário</label><input id="ft" type="time"><p class="err" id="et" role="alert"></p>
+    <label for="ft">Horário <small>obrigatório</small></label><input id="ft" type="time"><p class="err" id="et" role="alert"></p>
     <label for="fi" id="li"></label><input id="fi" maxlength="60" autocomplete="off"><p class="err" id="ei" role="alert"></p>
     <button class="btn" type="submit">✓ Salvar</button>
   </form>
@@ -71,6 +71,6 @@
 </main>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -89,3 +89,8 @@ input.bad{border:3px solid #B42318}
 .cap{text-align:center;font-size:18px;margin:8px 0 0}
 .list .link{grid-column:1/-1}
 @media (min-width:768px){.opts,.word{max-width:560px}}
+
+/* Correções pós-testes */
+label small{display:inline-block;margin-left:6px;padding:0 8px;border-radius:8px;background:#E9E5DD;color:var(--tx);font-weight:400;font-size:18px}
+.pair{display:flex;gap:12px}
+.pair .btn{flex:1;min-width:0;font-size:20px}

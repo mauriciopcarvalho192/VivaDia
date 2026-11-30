@@ -21,7 +21,7 @@ A fonte Atkinson Hyperlegible é carregada do Google Fonts (precisa de internet)
 6. **Reiniciar demonstração** (rodapé da Home) volta tudo ao estado inicial.
 
 ## Observações
-- O relógio é simulado (começa às 08:00) e os dados são fixos, apenas para demonstração.
+- Os horários previstos usam um relógio simulado (começa às 08:00, só para os lembretes); o horário **registrado** é a hora real. Os dados são fixos, apenas para demonstração.
 - Os ícones são emojis, para manter o projeto sem arquivos de imagem.
 - Os estados não são salvos: recarregar a página reinicia tudo.
 
@@ -30,3 +30,9 @@ A fonte Atkinson Hyperlegible é carregada do Google Fonts (precisa de internet)
 - **Completar a palavra:** nova atividade de leitura e linguagem em Atividades da Mente.
 - **Listas mais enxutas:** o botão "Remover" só aparece depois de tocar em **Editar lista**.
 - **Ajuda mais clara:** a Home explica o que o botão faz, e o aviso permite "Chamar um familiar" (simulado).
+
+## Correções feitas a partir dos testes
+- **Horário real:** o horário mostrado em "Tomado/Feito às" agora é a hora em que a pessoa tocou no botão.
+- **Desfazer permanente:** todo cartão já registrado (inclusive nas atividades da mente) tem o botão **Desfazer**, ao lado de "Registrar de novo".
+- **Campos obrigatórios:** os formulários indicam "obrigatório" ou "opcional" em cada campo.
+- **Som no lembrete:** o aviso toca dois bipes curtos (o navegador libera o som depois do primeiro toque na tela) e vibra no celular.

@@ -5,16 +5,16 @@ const pad = n => String(n).padStart(2, '0');
 let skew = 0; // minutos adicionados pelo botão de simulação
 const nowMin = () => NOW0 + skew + Math.floor((Date.now() - T0) / 60000);
 const fmt = m => pad(Math.floor(m / 60)) + ':' + pad(m % 60);
-const clock = () => fmt(nowMin());
+const clock = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }; // hora real do registro
 const tmin = t => +t.slice(0, 2) * 60 + +t.slice(3);
 const $ = s => document.querySelector(s);
 
 const AREAS = {
   meds: { icon: '💊', name: 'Medicamentos', new: 'Novo medicamento', sv: 'Medicamento cadastrado', ln: 'Nome do medicamento', li: 'Dose e como tomar', ph: 'Ex.: Losartana 50 mg', pi: 'Ex.: 1 comprimido · após o café', need: 1, ok: 'Tomado', pend: 'Falta tomar', btn: 'Já tomei', count: 'tomados',
           dup: 'Você já tomou este remédio', again: 'Sim, tomei de novo' },
-  food: { icon: '🍽️', name: 'Alimentação', new: 'Nova refeição', sv: 'Refeição cadastrada', ln: 'Nome da refeição', li: 'O que vai comer (opcional)', ph: 'Ex.: Lanche da tarde', pi: 'Ex.: Fruta e iogurte', ok: 'Feita', pend: 'Falta comer', btn: 'Já comi', count: 'feitas',
+  food: { icon: '🍽️', name: 'Alimentação', new: 'Nova refeição', sv: 'Refeição cadastrada', ln: 'Nome da refeição', li: 'O que vai comer', ph: 'Ex.: Lanche da tarde', pi: 'Ex.: Fruta e iogurte', ok: 'Feita', pend: 'Falta comer', btn: 'Já comi', count: 'feitas',
           dup: 'Você já registrou esta refeição', again: 'Sim, comi de novo' },
-  move: { icon: '🚶', name: 'Exercícios Físicos', new: 'Nova atividade', sv: 'Atividade cadastrada', ln: 'Nome da atividade', li: 'Duração ou detalhes (opcional)', ph: 'Ex.: Hidroginástica', pi: 'Ex.: 40 minutos', short: 'Exercícios', ok: 'Feito', pend: 'Falta fazer', btn: 'Já fiz', count: 'feitos',
+  move: { icon: '🚶', name: 'Exercícios Físicos', new: 'Nova atividade', sv: 'Atividade cadastrada', ln: 'Nome da atividade', li: 'Duração ou detalhes', ph: 'Ex.: Hidroginástica', pi: 'Ex.: 40 minutos', short: 'Exercícios', ok: 'Feito', pend: 'Falta fazer', btn: 'Já fiz', count: 'feitos',
           dup: 'Você já registrou esta atividade', again: 'Sim, fiz de novo' },
   mind: { icon: '🧠', name: 'Atividades da Mente' }
 };
@@ -69,7 +69,7 @@ function list(a) {
     const isN = i === nx;
     const badge = x.d ? `<span class="badge ok">✓ ${c.ok} às ${x.d}</span>`
       : isN ? '<span class="badge nx">→ Próximo</span>' : `<span class="badge">🕒 ${c.pend}</span>`;
-    const btn = x.d ? `<button class="btn out" data-a="${a}" data-i="${i}">Registrar de novo</button>`
+    const btn = x.d ? `<div class="pair"><button class="btn out" data-u="${a}" data-i="${i}">↶ Desfazer</button><button class="btn out" data-a="${a}" data-i="${i}">Registrar de novo</button></div>`
       : `<button class="btn ${isN ? '' : 'out'}" data-a="${a}" data-i="${i}">✓ ${c.btn}</button>`;
     return `<article class="card ${isN ? 'next' : ''}"><div class="row"><b class="time">${x.t}</b>${badge}</div>
       <h2>${x.n}</h2><p>${x.i}</p>${btn}${editing === a ? `<button class="rm" data-rm="${a}" data-i="${i}">🗑 Remover</button>` : ''}</article>`;
@@ -79,10 +79,11 @@ function list(a) {
 function mindList() {
   const left = S.mind.filter(x => !x.d).length;
   $('#mind .sub').textContent = left ? `${left} atividade${left > 1 ? 's' : ''} para hoje` : 'Atividades de hoje concluídas';
-  const card = (x, tag, go) => `<article class="card ${x.d ? '' : 'next'}"><div class="row"><b>${tag}</b>
+  const card = (x, tag, go, i) => `<article class="card ${x.d ? '' : 'next'}"><div class="row"><b>${tag}</b>
     ${x.d ? `<span class="badge ok">✓ Feita às ${x.d}</span>` : '<span class="badge nx">→ Para hoje</span>'}</div>
-    <h2>${x.n}</h2><p>${x.i}</p><button class="btn ${x.d ? 'out' : ''}" ${go}>${x.d ? 'Fazer de novo' : '▶ Começar'}</button></article>`;
-  $('#mind .list').innerHTML = card(S.mind[0], 'Memória', 'data-game') + card(S.mind[1], 'Linguagem', 'data-word')
+    <h2>${x.n}</h2><p>${x.i}</p>${x.d ? `<div class="pair"><button class="btn out" data-u="mind" data-i="${i}">↶ Desfazer</button><button class="btn out" ${go}>Fazer de novo</button></div>`
+      : `<button class="btn" ${go}>▶ Começar</button>`}</article>`;
+  $('#mind .list').innerHTML = card(S.mind[0], 'Memória', 'data-game', 0) + card(S.mind[1], 'Linguagem', 'data-word', 1)
     + '<article class="card"><b>Atenção e raciocínio</b><p>Novas atividades chegam nas próximas versões.</p></article>';
 }
 
@@ -181,7 +182,7 @@ function openForm(a) {
   fa = a; PARENT.form = a;
   $('#form').style.setProperty('--c', `var(--${a})`);
   $('#ftitle').textContent = c.new;
-  $('#ln').textContent = c.ln; $('#li').textContent = c.li;
+  $('#ln').innerHTML = c.ln + ' <small>obrigatório</small>'; $('#li').innerHTML = c.li + ` <small>${c.need ? 'obrigatório' : 'opcional'}</small>`;
   $('#fn').placeholder = c.ph; $('#fi').placeholder = c.pi;
   $('#f').reset(); clearErr();
   go('form');
@@ -221,6 +222,30 @@ function del(a, i) {
 
 /* ---------- Lembretes simulados ---------- */
 const REM = { meds: 'Hora de tomar', food: 'Hora de comer', move: 'Hora de se exercitar' };
+function undoItem(a, i) {
+  const it = S[a][i];
+  it.d = ''; it.at = Infinity;
+  if (a === 'meds' && S.last === i) S.last = null;
+  render();
+  toast('Registro desfeito.');
+}
+
+/* ---------- Som do lembrete ---------- */
+let ac;
+const audio = () => ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+document.addEventListener('click', () => { try { audio().resume(); } catch (e) {} }, { once: true }); // o navegador só libera o som após um toque
+function beep() {
+  try {
+    const a = audio(); a.resume();
+    [0, 0.35].forEach(t => {
+      const o = a.createOscillator(), g = a.createGain();
+      o.frequency.value = 880; g.gain.value = 0.2; o.connect(g); g.connect(a.destination);
+      o.start(a.currentTime + t); o.stop(a.currentTime + t + 0.2);
+    });
+    if (navigator.vibrate) navigator.vibrate(200);
+  } catch (e) {}
+}
+
 function check() {
   if ($('#dlg').open) return;
   for (const a of ['meds', 'food', 'move']) {
@@ -228,6 +253,7 @@ function check() {
     if (i < 0) continue;
     const it = S[a][i], c = AREAS[a];
     it.at = nowMin() + 10; // sem resposta, lembra de novo em 10 minutos
+    beep();
     ask({ icon: '🔔', title: REM[a], l1: it.n, l2: `Previsto para ${it.t} · ${it.i}`, ok: '✓ ' + c.btn, main: () => reg(a, i),
       yes: () => { it.at = nowMin() + 10; toast('Certo, vamos lembrar daqui a 10 minutos.'); }, yesTxt: 'Lembrar depois' });
     return;
@@ -277,6 +303,7 @@ document.addEventListener('click', e => {
   if (d.go) go(d.go);
   else if (d.new) openForm(d.new);
   else if (d.rm) removeItem(d.rm, +d.i);
+  else if (d.u) undoItem(d.u, +d.i);
   else if (d.edit) { editing = editing === d.edit ? null : d.edit; render(); }
   else if (d.w) answer(d.w);
   else if ('word' in d) startWord();
